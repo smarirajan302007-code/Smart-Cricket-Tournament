@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ==============================================================================
+   1. GLOBAL DESIGN TOKENS & THEME VARIABLES
+   ============================================================================== */
+
+:root {
+  /* Typography Fonts */
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Border Radii (Claymorphic / Soft 3D curves) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ------------------------------------------------------------------------------
+   LIGHT THEME: Warm 3D Claymorphism / Peach-Sand-Creamsicle Aesthetic
+   ------------------------------------------------------------------------------ */
+:root[data-theme="light"], :root:not([data-theme="dark"]) {
+  --bg-primary: #FAF3EC;
+  --bg-secondary: #F3E7DC;
+  --bg-tertiary: #E8D9CB;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: rgba(255, 255, 255, 0.98);
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-modal: rgba(250, 243, 236, 0.96);
+
+  /* Borders */
+  --border-subtle: rgba(234, 88, 12, 0.12);
+  --border-light: rgba(255, 255, 255, 0.9);
+  --border-focus: #EA580C;
+  --border-gold: rgba(217, 119, 6, 0.35);
+
+  /* Brand Accents */
+  --turf-emerald: #059669;
+  --turf-emerald-glow: rgba(5, 150, 105, 0.25);
+  --turf-emerald-dark: #047857;
+
+  --championship-gold: #EA580C; /* Warm Coral / Orange Hero */
+  --championship-gold-glow: rgba(234, 88, 12, 0.35);
+  --championship-gold-light: #FB923C;
+
+  --peach-hero: #FB923C;
+  --peach-deep: #EA580C;
+  --peach-soft: #FED7AA;
+  --peach-glow: rgba(234, 88, 12, 0.32);
+
+  --live-crimson: #DC2626;
+  --live-crimson-glow: rgba(220, 38, 38, 0.3);
+  --live-crimson-dark: #B91C1C;
+
+  --electric-blue: #2563EB;
+  --electric-blue-glow: rgba(37, 99, 235, 0.25);
+
+  /* Typography Colors */
+  --text-main: #1C1917;
+  --text-secondary: #57534E;
+  --text-muted: #8C827A;
+  --text-accent: #EA580C;
+
+  /* 3D Clay Shadows */
+  --glass-shadow: 0 16px 36px rgba(234, 88, 12, 0.08), 0 4px 14px rgba(0, 0, 0, 0.03), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  --clay-shadow: 0 20px 40px rgba(234, 88, 12, 0.12), 0 6px 16px rgba(0, 0, 0, 0.04), inset 0 2px 4px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+  --button-3d-shadow: 0 10px 24px rgba(234, 88, 12, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.4), inset 0 -2px 2px rgba(0, 0, 0, 0.15);
+  --glow-shadow: 0 10px 25px rgba(234, 88, 12, 0.25);
+  --gold-glow-shadow: 0 10px 25px rgba(234, 88, 12, 0.25);
+  --crimson-glow-shadow: 0 10px 25px rgba(220, 38, 38, 0.25);
+}
+
+/* ------------------------------------------------------------------------------
+   DARK THEME: Deep Obsidian Stadium / Emerald & Gold Glow
+   ------------------------------------------------------------------------------ */
+:root[data-theme="dark"] {
+  --bg-primary: #070B14;
+  --bg-secondary: #0D1527;
+  --bg-tertiary: #131F37;
+  --bg-card: rgba(19, 31, 55, 0.82);
+  --bg-card-hover: rgba(28, 44, 76, 0.92);
+  --bg-glass: rgba(13, 21, 39, 0.75);
+  --bg-modal: rgba(10, 16, 30, 0.96);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-light: rgba(255, 255, 255, 0.18);
+  --border-focus: #10B981;
+  --border-gold: rgba(245, 158, 11, 0.4);
+
+  /* Brand Accents */
+  --turf-emerald: #10B981;
+  --turf-emerald-glow: rgba(16, 185, 129, 0.35);
+  --turf-emerald-dark: #059669;
+
+  --championship-gold: #F59E0B;
+  --championship-gold-glow: rgba(245, 158, 11, 0.35);
+  --championship-gold-light: #FBBF24;
+
+  --peach-hero: #F59E0B;
+  --peach-deep: #D97706;
+  --peach-soft: #FDE68A;
+  --peach-glow: rgba(245, 158, 11, 0.35);
+
+  --live-crimson: #EF4444;
+  --live-crimson-glow: rgba(239, 68, 68, 0.4);
+  --live-crimson-dark: #DC2626;
+
+  --electric-blue: #3B82F6;
+  --electric-blue-glow: rgba(59, 130, 246, 0.35);
+
+  /* Typography Colors */
+  --text-main: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-accent: #10B981;
+
+  /* Shadows */
+  --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --clay-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  --button-3d-shadow: 0 10px 24px rgba(245, 158, 11, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.3);
+  --glow-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+  --gold-glow-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+  --crimson-glow-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+/* ==============================================================================
+   2. GLOBAL RESET & AMBIENT 3D BACKGROUND
+   ============================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Ambient 3D Clay & Light Orbs */
+[data-theme="light"] body, :root:not([data-theme="dark"]) body {
+  background-image: 
+    radial-gradient(circle at 8% 12%, rgba(251, 146, 60, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 92% 80%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 50% 40%, rgba(254, 215, 170, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 80% 15%, rgba(251, 113, 133, 0.12) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] body {
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+/* Container - Wide Responsive Layout with Optimized Side Spacing */
+.container {
+  width: 100%;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1760px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ==============================================================================
+   3. 3D CLAYMORPHIC CARDS & SURFACES
+   ============================================================================== */
+
+.glass-card, .clay-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.glass-card:hover, .clay-card:hover {
+  border-color: var(--border-focus);
+}
+
+.glass-card.interactive:hover, .clay-card.interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--clay-shadow);
+  border-color: var(--border-focus);
+}
+
+/* 3D Floating Bevel Layer */
+.clay-bevel {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04), inset 0 -2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* ==============================================================================
+   4. 3D CLAY PILL BUTTONS & CONTROLS
+   ============================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  user-select: none;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.btn:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* 3D Warm Orange / Clay Hero Button */
+.btn-gold, .btn-clay {
+  background: linear-gradient(135deg, var(--championship-gold-light) 0%, var(--championship-gold) 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--button-3d-shadow);
+}
+
+.btn-gold:hover, .btn-clay:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(234, 88, 12, 0.4);
+  filter: brightness(1.05);
+}
+
+/* Emerald Primary Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--turf-emerald) 0%, var(--turf-emerald-dark) 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 16px var(--turf-emerald-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px var(--turf-emerald-glow);
+  filter: brightness(1.05);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-light);
+  transform: translateY(-2px);
+}
+
+/* Crimson Live Button */
+.btn-crimson {
+  background: linear-gradient(135deg, var(--live-crimson) 0%, var(--live-crimson-dark) 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 18px var(--live-crimson-glow);
+}
+
+.btn-crimson:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px var(--live-crimson-glow);
+}
+
+/* Sizes */
+.btn-sm {
+  padding: 0.38rem 0.82rem;
+  font-size: 0.82rem;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.6rem;
+  font-size: 0.98rem;
+}
+
+/* ==============================================================================
+   5. 3D BADGES & PULSE INDICATORS
+   ============================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.badge-live {
+  background: rgba(220, 38, 38, 0.15);
+  color: #DC2626;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+[data-theme="dark"] .badge-live {
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.badge-upcoming {
+  background: rgba(234, 88, 12, 0.12);
+  color: var(--championship-gold);
+  border: 1px solid rgba(234, 88, 12, 0.3);
+}
+
+.badge-completed {
+  background: rgba(5, 150, 105, 0.15);
+  color: var(--turf-emerald);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+.badge-role {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Pulse dot */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--live-crimson);
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+  animation: pulse-ring 1.8s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+/* ==============================================================================
+   6. FORMS & INPUT CONTROLS
+   ============================================================================== */
+
+.form-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+  transition: all var(--transition-fast);
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--border-focus);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px var(--turf-emerald-glow);
+}
+
+.form-select option {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+}
+
+/* ==============================================================================
+   7. RESPONSIVE GRID LAYOUTS
+   ============================================================================== */
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .grid-2, .grid-3, .grid-4, .grid-cards {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  h1 {
+    font-size: 1.8rem !important;
+  }
+  h2 {
+    font-size: 1.45rem !important;
+  }
+}
